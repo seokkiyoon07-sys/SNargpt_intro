@@ -7,6 +7,34 @@ import Link from 'next/link';
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSiteDropdownOpen, setIsSiteDropdownOpen] = useState(false);
+  const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
+  const [isServiceDropdownOpen, setIsServiceDropdownOpen] = useState(false);
+
+  const serviceCategories = [
+    {
+      category: 'AI 학습 도우미',
+      services: [
+        { id: 'snargpt', name: 'SNarGPT', tagline: '수능 전문 AI 학습 도우미' },
+        { id: 'snarvis', name: 'SNarVIS', tagline: '수능 비서 AI 에이전트' },
+        { id: 'snargo', name: 'SNarGO', tagline: '수학문제 풀이 전용 AI' },
+      ]
+    },
+    {
+      category: '문제 생성 & 분석',
+      services: [
+        { id: 'snargen', name: 'SNarGEN', tagline: 'AI 문제 생성 시스템' },
+        { id: 'snarocr', name: 'SNarOCR', tagline: '답안지 자동 인식 시스템' },
+        { id: 'graphwang', name: '그래프왕', tagline: '그래프 분석 특화 AI' },
+      ]
+    },
+    {
+      category: '데이터 & 인프라',
+      services: [
+        { id: 'sn-rag', name: 'SN-RAG', tagline: '검색 증강 생성 시스템' },
+        { id: 'chojigak', name: '초지각', tagline: '멀티모달 인지 시스템' },
+      ]
+    }
+  ];
 
   const sites = [
     { name: 'SN고요의숲(대치)', url: 'https://daechi.snacademy.co.kr' },
@@ -31,68 +59,128 @@ export default function Header() {
                 priority
               />
               <div className="flex flex-col">
-                <span className="text-lg font-medium text-gray-900">고요의숲 대치</span>
-                <span className="text-xs text-gray-600">독학관리</span>
+                <span className="text-lg font-medium text-gray-900">교육 에이전트 AI</span>
+                <span className="text-xs text-gray-600">SNarGPT, SNarVIS</span>
               </div>
             </Link>
           </div>
 
           {/* 데스크톱 메뉴 + CTA - 오른쪽 정렬 */}
           <div className="hidden md:flex md:items-center md:space-x-6 ml-auto">
-            <a href="/about" className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors group">
-              학원소개
+            <a href="/vision" className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors group">
+              Vision
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-sn-green to-sn-green-light group-hover:w-full transition-all duration-300"></span>
             </a>
-            <a href="/programs" className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors group">
-              프로그램
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-sn-green to-sn-green-light group-hover:w-full transition-all duration-300"></span>
-            </a>
-            {/* 학원생활 드롭다운 */}
-            <div className="relative group">
-              <a href="/campus" className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors">
-                학원생활
+            {/* 서비스 소개 드롭다운 */}
+            <div className="relative">
+              <button
+                onClick={() => setIsServiceDropdownOpen(!isServiceDropdownOpen)}
+                className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors group flex items-center gap-1"
+              >
+                서비스 소개
+                <svg className={`w-4 h-4 transition-transform ${isServiceDropdownOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-sn-green to-sn-green-light group-hover:w-full transition-all duration-300"></span>
-              </a>
-              <div className="absolute left-1/2 -translate-x-1/2 mt-2 w-44 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                <a href="/campus/rules" className="block px-4 py-3 text-sm text-gray-700 hover:bg-sn-green/10 hover:text-sn-green transition-all text-center">
-                  생활관리
-                </a>
-                <a href="/campus/schedule" className="block px-4 py-3 text-sm text-gray-700 hover:bg-sn-green/10 hover:text-sn-green transition-all text-center">
-                  학습시간표
-                </a>
-                <a href="/campus/yearly" className="block px-4 py-3 text-sm text-gray-700 hover:bg-sn-green/10 hover:text-sn-green transition-all text-center">
-                  학사일정
-                </a>
-                <a href="/campus/menu" className="block px-4 py-3 text-sm text-gray-700 hover:bg-sn-green/10 hover:text-sn-green transition-all text-center">
-                  도시락 메뉴
-                </a>
-              </div>
+              </button>
+
+              {isServiceDropdownOpen && (
+                <div className="absolute left-0 mt-2 w-[500px] bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden z-50">
+                  <div className="px-4 py-2 bg-gray-50 border-b border-gray-200 flex justify-between items-center">
+                    <a href="/feature" className="text-xs font-semibold text-gray-500 hover:text-sn-green">AI 서비스 전체보기 →</a>
+                    <a
+                      href="/feature#faq"
+                      className="text-xs font-semibold text-sn-green hover:text-sn-green-dark"
+                    >
+                      자주묻는질문 FAQ
+                    </a>
+                  </div>
+                  <div className="grid grid-cols-2 gap-0">
+                    {/* 왼쪽 열 - AI 학습 도우미 */}
+                    <div className="border-r border-gray-100">
+                      <div className="px-4 py-2 bg-gray-50">
+                        <span className="text-xs font-bold text-gray-600 uppercase tracking-wide">{serviceCategories[0].category}</span>
+                      </div>
+                      {serviceCategories[0].services.map((service) => (
+                        <a
+                          key={service.id}
+                          href={`/feature#${service.id}`}
+                          className="block px-4 py-2.5 hover:bg-sn-green/10 transition-all"
+                        >
+                          <span className="text-sm font-medium text-gray-900">{service.name}</span>
+                          <span className="block text-xs text-gray-500">{service.tagline}</span>
+                        </a>
+                      ))}
+                      {/* 데이터 & 인프라 */}
+                      <div className="px-4 py-2 bg-gray-50 border-t border-gray-100">
+                        <span className="text-xs font-bold text-gray-600 uppercase tracking-wide">{serviceCategories[2].category}</span>
+                      </div>
+                      {serviceCategories[2].services.map((service) => (
+                        <a
+                          key={service.id}
+                          href={`/feature#${service.id}`}
+                          className="block px-4 py-2.5 hover:bg-sn-green/10 transition-all"
+                        >
+                          <span className="text-sm font-medium text-gray-900">{service.name}</span>
+                          <span className="block text-xs text-gray-500">{service.tagline}</span>
+                        </a>
+                      ))}
+                    </div>
+                    {/* 오른쪽 열 - 문제 생성 & 분석 */}
+                    <div>
+                      <div className="px-4 py-2 bg-gray-50">
+                        <span className="text-xs font-bold text-gray-600 uppercase tracking-wide">{serviceCategories[1].category}</span>
+                      </div>
+                      {serviceCategories[1].services.map((service) => (
+                        <a
+                          key={service.id}
+                          href={`/feature#${service.id}`}
+                          className="block px-4 py-2.5 hover:bg-sn-green/10 transition-all"
+                        >
+                          <span className="text-sm font-medium text-gray-900">{service.name}</span>
+                          <span className="block text-xs text-gray-500">{service.tagline}</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
-            <a href="/success-stories" className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors group">
-              성공스토리
+            <a href="/pricing" className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors group">
+              요금제
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-sn-green to-sn-green-light group-hover:w-full transition-all duration-300"></span>
             </a>
-            <a href="/facility" className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors group">
-              시설안내
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-sn-green to-sn-green-light group-hover:w-full transition-all duration-300"></span>
-            </a>
-            {/* 커뮤니티 드롭다운 */}
-            <div className="relative group">
-              <a href="/community/notices" className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors">
-                커뮤니티
+            {/* 회사소개 드롭다운 */}
+            <div className="relative">
+              <button
+                onClick={() => setIsAboutDropdownOpen(!isAboutDropdownOpen)}
+                className="relative text-gray-700 hover:text-sn-green hover:font-semibold transition-colors group flex items-center gap-1"
+              >
+                회사소개
+                <svg className={`w-4 h-4 transition-transform ${isAboutDropdownOpen ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-sn-green to-sn-green-light group-hover:w-full transition-all duration-300"></span>
-              </a>
-              <div className="absolute left-1/2 -translate-x-1/2 mt-2 w-44 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                <a href="/community/notices" className="block px-4 py-3 text-sm text-gray-700 hover:bg-sn-green/10 hover:text-sn-green transition-all text-center">
-                  공지사항
-                </a>
-                <a href="/community/column" className="block px-4 py-3 text-sm text-gray-700 hover:bg-sn-green/10 hover:text-sn-green transition-all text-center">
-                  SN대치 칼럼
-                </a>
-                <a href="/community/faq" className="block px-4 py-3 text-sm text-gray-700 hover:bg-sn-green/10 hover:text-sn-green transition-all text-center">
-                  자주 묻는 질문
-                </a>
-              </div>
+              </button>
+
+              {isAboutDropdownOpen && (
+                <div className="absolute left-0 mt-2 w-40 bg-white rounded-lg shadow-lg border border-gray-200 overflow-hidden z-50">
+                  <a
+                    href="/about"
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-sn-green/10 hover:text-sn-green transition-all"
+                    onClick={() => setIsAboutDropdownOpen(false)}
+                  >
+                    회사소개
+                  </a>
+                  <a
+                    href="/team"
+                    className="block px-4 py-3 text-sm text-gray-700 hover:bg-sn-green/10 hover:text-sn-green transition-all"
+                    onClick={() => setIsAboutDropdownOpen(false)}
+                  >
+                    팀소개
+                  </a>
+                </div>
+              )}
             </div>
 
             {/* 구분선 */}
@@ -130,13 +218,6 @@ export default function Header() {
                 </div>
               )}
             </div>
-
-            <a
-              href="/programs#contact"
-              className="px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 transition-colors"
-            >
-              상담신청
-            </a>
           </div>
 
           {/* 모바일 메뉴 버튼 */}
@@ -177,46 +258,65 @@ export default function Header() {
           <div className="md:hidden py-4 border-t border-gray-200">
             <div className="flex flex-col space-y-4">
               <a
+                href="/vision"
+                className="text-gray-700 hover:text-gray-900 transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Vision
+              </a>
+              <div>
+                <a
+                  href="/feature"
+                  className="text-gray-700 hover:text-gray-900 transition-colors font-medium"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  서비스 소개
+                </a>
+                <div className="ml-4 mt-2 space-y-3">
+                  <a
+                    href="/feature#faq"
+                    className="block text-sm text-sn-green font-medium hover:text-sn-green-dark transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    자주묻는질문
+                  </a>
+                  {serviceCategories.map((category) => (
+                    <div key={category.category} className="space-y-1">
+                      <span className="block text-xs font-bold text-gray-500 uppercase tracking-wide">{category.category}</span>
+                      {category.services.map((service) => (
+                        <a
+                          key={service.id}
+                          href={`/feature#${service.id}`}
+                          className="block text-sm text-gray-600 hover:text-sn-green transition-colors pl-2"
+                          onClick={() => setIsMenuOpen(false)}
+                        >
+                          {service.name}
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <a
+                href="/pricing"
+                className="text-gray-700 hover:text-gray-900 transition-colors"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                요금제
+              </a>
+              <a
                 href="/about"
                 className="text-gray-700 hover:text-gray-900 transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
-                학원소개
+                회사소개
               </a>
               <a
-                href="/programs"
+                href="/team"
                 className="text-gray-700 hover:text-gray-900 transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
-                프로그램
-              </a>
-              <a
-                href="/campus"
-                className="text-gray-700 hover:text-gray-900 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                학원생활
-              </a>
-              <a
-                href="/success-stories"
-                className="text-gray-700 hover:text-gray-900 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                성공스토리
-              </a>
-              <a
-                href="/facility"
-                className="text-gray-700 hover:text-gray-900 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                시설안내
-              </a>
-              <a
-                href="/community/notices"
-                className="text-gray-700 hover:text-gray-900 transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                커뮤니티
+                팀소개
               </a>
               {/* 사이트 링크 */}
               <div className="pt-4 border-t border-gray-200">
@@ -234,13 +334,6 @@ export default function Header() {
                   </a>
                 ))}
               </div>
-              <a
-                href="#contact"
-                className="px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 transition-colors text-center"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                상담신청
-              </a>
             </div>
           </div>
         )}

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect } from 'react';
-import Image from 'next/image';
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -22,13 +21,13 @@ export default function AboutPage() {
               <span className="inline-block px-3 py-1 bg-sn-green text-white text-sm font-semibold rounded-full">About</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-10">
-              SN 고요의숲 대치
+              SN 교육에이전트AI
             </h1>
             <p className="text-lg text-gray-600 leading-relaxed mb-8">
-              SN은 학생의 하루와 학습을 데이터를 통해 읽고,<br />과학적으로 성장 흐름을 설계하는 학습 시스템입니다.
+              SN 교육에이전트AI는 학생의 학습 데이터를 AI로 분석하고,<br />개인 맞춤형 학습 경험을 제공하는 혁신적인 교육 플랫폼입니다.
             </p>
             <p className="text-lg text-gray-600 leading-relaxed">
-              SN 대치는 여기에 대치동 전문 강사진과 선생님들의 밀착 지도를 더해,<br />학생마다 다른 <span className="text-sn-green font-semibold">&apos;성장 알고리즘&apos;</span>을 완성합니다.
+              <span className="bg-gradient-to-r from-sn-green to-sn-green-light bg-clip-text text-transparent font-semibold">SNarGPT</span>와 <span className="bg-gradient-to-r from-sn-green to-sn-green-light bg-clip-text text-transparent font-semibold">SNarVIS</span>를 통해<br />학생마다 다른 <span className="text-sn-green font-semibold">&apos;성장 알고리즘&apos;</span>을 완성합니다.
             </p>
           </section>
 
@@ -42,10 +41,10 @@ export default function AboutPage() {
             </h2>
             <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm">
               <p className="text-gray-700 leading-relaxed mb-4">
-                SN 대치는 학생의 하루를 학습·생활 데이터로 분석하고, 이를 AI가 정밀하게 해석합니다.
+                SN 교육에이전트AI는 학생의 학습 패턴을 AI로 분석하고, 최적의 학습 경로를 제시합니다.
               </p>
               <p className="text-gray-700 leading-relaxed">
-                전문 강사진은 그 데이터를 기반으로 코칭하며, 학생이 하루 12시간 이상 학습에 몰입할 수 있도록 <span className="text-sn-green font-semibold">&apos;꾸준함의 시스템&apos;</span>을 완성합니다.
+                <span className="text-sn-green font-semibold">SNarGPT</span>는 실시간 질의응답을, <span className="text-sn-green font-semibold">SNarVIS</span>는 학습 데이터 시각화를 통해 학생 개개인에게 맞춤형 교육을 제공합니다.
               </p>
             </div>
           </section>
@@ -64,10 +63,10 @@ export default function AboutPage() {
                   <span className="flex-shrink-0 w-10 h-10 bg-sn-green text-white rounded-full flex items-center justify-center font-bold text-lg">1</span>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">
-                      Hyper-Personal Growth Architecture
+                      AI 기반 개인화 학습
                     </h3>
                     <p className="text-gray-600 leading-relaxed">
-                      학생의 하루 전체를 데이터로 읽어, 취약점뿐 아니라 성장 패턴과 잠재력까지 모델링합니다.
+                      학생의 학습 데이터를 실시간으로 분석하여, 취약점과 강점을 파악합니다.
                       학생마다 <span className="text-sn-green font-medium">고유한 &apos;성장 알고리즘&apos;</span>을 설계합니다.
                     </p>
                   </div>
@@ -78,11 +77,10 @@ export default function AboutPage() {
                   <span className="flex-shrink-0 w-10 h-10 bg-sn-green text-white rounded-full flex items-center justify-center font-bold text-lg">2</span>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">
-                      AI × Human Intelligence의 듀얼 코칭 시스템
+                      SNarGPT × SNarVIS 듀얼 시스템
                     </h3>
                     <p className="text-gray-600 leading-relaxed">
-                      SNarGPT, SNarVIS가 24시간 학습 흐름을 추적하고, 대치동 전문 강사진이 그 데이터를 기반으로 정확한 피드백과 개입을 제공합니다.
-                      <span className="text-sn-green font-medium"> AI의 정밀함 + 사람의 통찰</span>이 결합된 형태입니다.
+                      <span className="text-sn-green font-medium">SNarGPT</span>가 24시간 학습 질의응답을 지원하고, <span className="text-sn-green font-medium">SNarVIS</span>가 학습 데이터를 시각화하여 인사이트를 제공합니다.
                     </p>
                   </div>
                 </div>
@@ -92,11 +90,11 @@ export default function AboutPage() {
                   <span className="flex-shrink-0 w-10 h-10 bg-sn-green text-white rounded-full flex items-center justify-center font-bold text-lg">3</span>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-2">
-                      Sustainable Learning System
+                      데이터 기반 의사결정
                     </h3>
                     <p className="text-gray-600 leading-relaxed">
-                      단순히 &apos;열심히&apos;가 아니라, <span className="text-sn-green font-medium">12시간 이상 몰입</span>이 가능하도록 설계된 시간·루틴·생활 관리 시스템을 제공합니다.
-                      학생은 흔들림 없이 지속력 기반 학습을 완성합니다.
+                      학습 데이터를 기반으로 <span className="text-sn-green font-medium">과학적인 학습 전략</span>을 수립합니다.
+                      감이 아닌 데이터로 학생의 성장을 이끕니다.
                     </p>
                   </div>
                 </div>
@@ -115,14 +113,21 @@ export default function AboutPage() {
               </h2>
               <span className="inline-block px-3 py-1 bg-sn-green text-white text-sm font-semibold rounded-full">AI</span>
             </div>
-            <div className="rounded-xl overflow-hidden border border-gray-200 shadow-sm">
-              <Image
-                src="/image/ai-learning-system.png"
-                alt="AI 학습 관리 프로그램 - 학습 엔진 & 문제풀이 AI"
-                width={1200}
-                height={600}
-                className="w-full h-auto"
-              />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-all">
+                <div className="w-12 h-12 bg-gradient-to-br from-sn-green to-sn-green-light rounded-xl flex items-center justify-center mb-4">
+                  <span className="text-white font-bold text-xl">G</span>
+                </div>
+                <h3 className="font-bold text-gray-900 mb-2">SNarGPT</h3>
+                <p className="text-gray-600 text-sm">AI 기반 학습 도우미로, 학생의 질문에 즉각적이고 정확한 답변을 제공합니다.</p>
+              </div>
+              <div className="bg-white rounded-xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-all">
+                <div className="w-12 h-12 bg-gradient-to-br from-sn-green to-sn-green-light rounded-xl flex items-center justify-center mb-4">
+                  <span className="text-white font-bold text-xl">V</span>
+                </div>
+                <h3 className="font-bold text-gray-900 mb-2">SNarVIS</h3>
+                <p className="text-gray-600 text-sm">학습 데이터 시각화 플랫폼으로, 학생의 성적 추이와 학습 패턴을 분석합니다.</p>
+              </div>
             </div>
           </section>
 
@@ -189,9 +194,9 @@ export default function AboutPage() {
           {/* Closing Statement */}
           <div className="py-10 my-12 bg-sn-green/10 rounded-2xl border border-sn-green/30">
             <p className="text-lg font-medium text-gray-700 leading-relaxed text-center px-6">
-              우리는 규모보다 의미 있는 성장을 추구하는 팀이며,
+              SN 교육에이전트AI는 규모보다 의미 있는 성장을 추구하며,
               <br />
-              학생의 성공을 위해 <span className="text-sn-green font-semibold">AI와 데이터</span>에 가장 먼저, 가장 깊이 투자합니다.
+              학생의 성공을 위해 <span className="bg-gradient-to-r from-sn-green to-sn-green-light bg-clip-text text-transparent font-semibold">SNarGPT</span>와 <span className="bg-gradient-to-r from-sn-green to-sn-green-light bg-clip-text text-transparent font-semibold">SNarVIS</span>로 혁신합니다.
             </p>
           </div>
 
@@ -204,20 +209,20 @@ export default function AboutPage() {
               Get Started
             </h2>
             <p className="text-gray-600 mb-8">
-              지금 바로 상담을 신청하고 맞춤형 교육 계획을 받아보세요.
+              지금 바로 상담을 신청하고 맞춤형 AI 교육 서비스를 경험하세요.
             </p>
             <div className="flex gap-4">
               <a
-                href="/programs#contact"
+                href="/pricing#contact"
                 className="px-6 py-3 bg-sn-green text-white font-medium rounded-lg hover:bg-sn-green-dark transition-colors"
               >
                 상담 신청하기
               </a>
               <a
-                href="/programs"
+                href="/feature"
                 className="px-6 py-3 border border-gray-300 text-sn-green font-medium rounded-lg hover:bg-sn-green/10 hover:border-sn-green/50 transition-colors"
               >
-                프로그램 보기
+                서비스 보기
               </a>
             </div>
           </section>
